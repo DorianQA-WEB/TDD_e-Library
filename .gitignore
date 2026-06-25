@@ -1,0 +1,5 @@
+.venv
+.idea
+TDD_Project/settings.py
+db.sqlite3
+__pycache__/
