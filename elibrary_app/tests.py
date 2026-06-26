@@ -7,7 +7,32 @@ from .views import home
 from .forms import AddBookForm
 
 
-class CatalogTemplateTests(SimpleTestCase):
+class CatalogViewTests(TestCase):
+    """    Тест для представлений    """
+    def test_books_list_view(self):
+
+        Book_1 = Catalog.objects.create(
+                title='Test Book',
+                ISBN='978-1-60309-3',
+                author='Vladimir Okhrimenko',
+                price='9.99',
+                availability='True'
+        )
+
+        Book_2 = Catalog.objects.create(
+                title='Test Book 2',
+                ISBN='978-1-60309-4',
+                author='Vlad Ogr',
+                price='19.99',
+                availability='False'
+        )
+        response = self.client.get(reverse('home'))
+
+        self.assertIn('Test Book 2', response.content.decode())
+        self.assertIn('Vladimir Okhrimenko', response.content.decode())
+        self.assertIn('True', response.content.decode())
+
+class CatalogTemplateTests(TestCase):
     """    Тест шаблона    """
 
     def setUp(self):
@@ -23,7 +48,7 @@ class CatalogTemplateTests(SimpleTestCase):
     def test_homepage_does_not_contain_incorrect_html(self):
         self.assertNotContains(self.response, 'Hi there! I should not be on the page.')
 
-class CatalogFormTests(SimpleTestCase):
+class CatalogFormTests(TestCase):
     """    Тесты для форм    """
     def setUp(self):
         url = reverse('home')
@@ -45,7 +70,7 @@ class CatalogFormTests(SimpleTestCase):
         self.assertFalse(add_book_form.is_valid())
 
 
-class ElibraryURLsTest(SimpleTestCase):
+class ElibraryURLsTest(TestCase):
     """    Тестируем URLs    """
 
     def test_homepage_url_name(self):
